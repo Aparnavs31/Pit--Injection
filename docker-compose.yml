@@ -1,0 +1,13 @@
+services:
+  f1-ctf:
+    build: .
+    container_name: f1-strategy-hub
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    restart: unless-stopped
+    volumes:
+      # Persist the SQLite DB across container restarts
+      - ./f1hub.db:/app/f1hub.db

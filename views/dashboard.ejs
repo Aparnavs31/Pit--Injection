@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Strategy Dashboard – F1 Strategy Hub</title>
+  <meta name="description" content="Classified race strategy notes for all Formula 1 drivers. Authorised engineers only."/>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+
+<%- include('partials/nav') %>
+
+<!-- DASHBOARD HEADER -->
+<div class="dash-header">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="dash-title">🔒 <span>Classified</span> Strategy Dashboard</div>
+    <div class="dash-meta">
+      Logged in as <strong><%= user.username %></strong> &nbsp;·&nbsp;
+      Clearance Level: <strong style="color:var(--red)">PITWALL ENGINEER</strong> &nbsp;·&nbsp;
+      <span>⚠️ Confidential — Do not distribute</span>
+    </div>
+  </div>
+</div>
+
+<!-- ALERT BANNER -->
+<div style="background:rgba(225,6,0,.08);border-bottom:1px solid rgba(225,6,0,.2);padding:.7rem 2rem;text-align:center;font-size:.85rem;color:rgba(255,107,107,.9)">
+  🔐 &nbsp; Select a driver to access their classified strategy briefing.
+</div>
+
+<!-- DRIVER GRID -->
+<div class="section" id="strategy-notes">
+  <h2 class="section-title">📋 Driver Roster</h2>
+  <div class="grid-2">
+    <% drivers.forEach(function(driver, i) { %>
+    <div class="strat-card">
+      <div class="strat-card-header">
+        <div class="strat-driver-info">
+          <div class="strat-num">#<%= driver.number %></div>
+          <div>
+            <div class="strat-name"><%= driver.name %></div>
+            <div class="strat-team"><%= driver.team %></div>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-family:'Orbitron',sans-serif;font-weight:700;font-size:1.1rem"><%= driver.points %></div>
+          <div style="font-size:.75rem;color:var(--muted)">POINTS</div>
+        </div>
+      </div>
+      <div class="strat-body" style="display:flex;align-items:center;justify-content:space-between;gap:1rem">
+        <div style="font-size:.85rem;color:var(--muted)">
+          🌍 <%= driver.nationality %> &nbsp;·&nbsp; Car #<%= driver.number %>
+        </div>
+        <a href="/driver/<%= driver.id %>"
+           style="display:inline-block;padding:.5rem 1.2rem;background:rgba(225,6,0,.15);color:var(--red);border:1px solid rgba(225,6,0,.3);border-radius:8px;font-size:.82rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:all .2s"
+           id="view-driver-<%= driver.id %>">
+          🔍 View Strategy
+        </a>
+      </div>
+    </div>
+    <% }); %>
+  </div>
+</div>
+
+<!-- TYRE LEGEND -->
+<div class="section" style="padding-top:0">
+  <h2 class="section-title">🔧 Quick Reference</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem">
+    <div class="card" style="text-align:center;padding:1.2rem">
+      <div style="font-size:2rem;margin-bottom:.5rem">🔴</div>
+      <div style="font-weight:700;margin-bottom:.3rem">Soft</div>
+      <div style="font-size:.82rem;color:var(--muted)">Max grip · High deg · Sprint use</div>
+    </div>
+    <div class="card" style="text-align:center;padding:1.2rem">
+      <div style="font-size:2rem;margin-bottom:.5rem">🟡</div>
+      <div style="font-weight:700;margin-bottom:.3rem">Medium</div>
+      <div style="font-size:.82rem;color:var(--muted)">Balanced · Most versatile compound</div>
+    </div>
+    <div class="card" style="text-align:center;padding:1.2rem">
+      <div style="font-size:2rem;margin-bottom:.5rem">⚪</div>
+      <div style="font-weight:700;margin-bottom:.3rem">Hard</div>
+      <div style="font-size:.82rem;color:var(--muted)">Low deg · Long stints · Endurance</div>
+    </div>
+    <div class="card" style="text-align:center;padding:1.2rem">
+      <div style="font-size:2rem;margin-bottom:.5rem">🟢</div>
+      <div style="font-weight:700;margin-bottom:.3rem">Intermediate</div>
+      <div style="font-size:.82rem;color:var(--muted)">Light rain · Drying track</div>
+    </div>
+    <div class="card" style="text-align:center;padding:1.2rem">
+      <div style="font-size:2rem;margin-bottom:.5rem">🔵</div>
+      <div style="font-weight:700;margin-bottom:.3rem">Wet</div>
+      <div style="font-size:.82rem;color:var(--muted)">Heavy rain · Full wet conditions</div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
+</body>
+</html>

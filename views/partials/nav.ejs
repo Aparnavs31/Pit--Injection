@@ -1,0 +1,14 @@
+<nav class="navbar">
+  <a href="/" class="navbar-brand">🏎️ F1 <span>Strategy</span> Hub</a>
+  <div class="nav-links">
+    <a href="/#drivers">Drivers</a>
+    <a href="/#constructors">Constructors</a>
+    <a href="/#races">Results</a>
+    <% if (user) { %>
+      <a href="/strategy-dashboard" class="btn-nav">🔒 Dashboard</a>
+      <form action="/logout" method="POST" style="margin:0">
+        <button type="submit" class="btn-logout">Logout</button>
+      </form>
+    <% } %>
+  </div>
+</nav>

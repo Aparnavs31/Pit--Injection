@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F1 Strategy Hub – 2024 Season</title>
+  <meta name="description"
+    content="Live Formula 1 driver standings, constructor standings, and race results for the 2024 season." />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+
+  <%- include('partials/nav') %>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-tag">🏁 2024 Formula 1 World Championship</div>
+      <h1>F1 Strategy Hub</h1>
+      <p>Driver standings, constructor battle, and race results — all in one place.</p>
+    </section>
+
+    <!-- DRIVER STANDINGS -->
+    <div class="section" id="drivers">
+      <h2 class="section-title">🏎️ Driver Championship Standings</h2>
+      <div class="grid-3">
+        <% drivers.forEach(function(driver, i) { %>
+          <% const maxPts=drivers[0].points; const pct=Math.round((driver.points / maxPts) * 100); let medal='' ; if
+            (i===0) medal='badge-gold' ; else if (i===1) medal='badge-silver' ; else if (i===2) medal='badge-bronze' ;
+            %>
+            <div class="card">
+              <div class="driver-card-header">
+                <div class="driver-number">#<%= driver.number %>
+                </div>
+                <div>
+                  <div class="driver-name">
+                    <%= driver.name %>
+                  </div>
+                  <div class="driver-team">
+                    <%= driver.team %>
+                  </div>
+                </div>
+                <div style="margin-left:auto">
+                  <% if (medal) { %>
+                    <span class="badge <%= medal %>">P<%= i+1 %></span>
+                    <% } else { %>
+                      <span class="badge">P<%= i+1 %></span>
+                      <% } %>
+                </div>
+              </div>
+              <div class="points-bar">
+                <div class="points-label">
+                  <span>
+                    <%= driver.nationality %>
+                  </span>
+                  <span><strong>
+                      <%= driver.points %>
+                    </strong> pts</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:<%= pct %>%"></div>
+                </div>
+              </div>
+            </div>
+            <% }); %>
+      </div>
+    </div>
+
+    <!-- CONSTRUCTORS + RECENT RACES -->
+    <div class="section" style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start"
+      id="constructors">
+
+      <!-- Constructor Standings -->
+      <div>
+        <h2 class="section-title">🏆 Constructor Standings</h2>
+        <div class="card" style="padding:1rem 1.4rem">
+          <% constructorStandings.forEach(function(c, i) { %>
+            <div class="constructor-row">
+              <div class="constructor-pos">
+                <%= i+1 %>
+              </div>
+              <div class="constructor-name">
+                <%= c.team %>
+              </div>
+              <div class="constructor-pts">
+                <%= c.points %>
+              </div>
+            </div>
+            <% }); %>
+        </div>
+      </div>
+
+      <!-- Recent Race Results -->
+      <div id="races">
+        <h2 class="section-title">🏁 Recent Results</h2>
+        <div class="card" style="padding:1rem 1.4rem">
+          <% races.forEach(function(r) { %>
+            <div class="race-row">
+              <div>
+                <div class="race-name">
+                  <%= r.race_name %>
+                </div>
+                <div class="race-date">
+                  <%= r.circuit %> · <%= r.date %>
+                </div>
+              </div>
+              <div style="text-align:right">
+                <div class="race-winner">🥇 <%= r.winner %>
+                </div>
+                <div class="race-time">
+                  <%= r.lap_time %>
+                </div>
+              </div>
+            </div>
+            <% }); %>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CTA -->
+    <div class="section" style="text-align:center;padding-bottom:4rem">
+      <div class="card" style="max-width:560px;margin:0 auto;padding:2.5rem">
+        <h3 style="font-family:'Orbitron',sans-serif;font-size:1.3rem;margin-bottom:.8rem">🔒 Team Engineer Access</h3>
+        <p style="color:var(--muted);margin-bottom:1.5rem;font-size:.95rem">
+          Authorised team engineers can access the classified strategy dashboard containing pit-stop windows, tyre
+          compounds, and race-day notes.
+        </p>
+        <a href="/login" class="btn-nav"
+          style="display:inline-block;padding:.75rem 2rem;text-decoration:none;border-radius:8px;font-weight:700;font-family:'Orbitron',sans-serif;letter-spacing:.05em">
+          Access Strategy Dashboard
+        </a>
+      </div>
+    </div>
+
+    <%- include('partials/footer') %>
+</body>
+
+</html>

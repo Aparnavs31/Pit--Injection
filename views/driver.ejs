@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= driver.name %> – Classified Briefing | F1 Strategy Hub</title>
+  <meta name="description" content="Classified race strategy briefing for <%= driver.name %>."/>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+
+<%- include('partials/nav') %>
+
+<!-- HEADER -->
+<div class="dash-header">
+  <div style="max-width:900px;margin:0 auto;display:flex;align-items:center;gap:1.5rem">
+    <a href="/strategy-dashboard" style="color:var(--muted);text-decoration:none;font-size:.9rem;white-space:nowrap">← Back</a>
+    <div>
+      <div style="display:flex;align-items:center;gap:1rem">
+        <div style="font-family:'Orbitron',sans-serif;font-size:2.5rem;font-weight:900;color:var(--red)">#<%= driver.number %></div>
+        <div>
+          <div class="dash-title" style="font-size:1.5rem"><%= driver.name %></div>
+          <div class="dash-meta"><%= driver.team %> &nbsp;·&nbsp; <strong style="color:var(--green)"><%= driver.nationality %></strong></div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-left:auto;text-align:right">
+      <div style="font-family:'Orbitron',sans-serif;font-size:2rem;font-weight:900"><%= driver.points %></div>
+      <div style="font-size:.75rem;color:var(--muted)">CHAMPIONSHIP PTS</div>
+    </div>
+  </div>
+</div>
+
+<!-- ALERT -->
+<div style="background:rgba(225,6,0,.08);border-bottom:1px solid rgba(225,6,0,.2);padding:.6rem 2rem;text-align:center;font-size:.82rem;color:rgba(255,107,107,.85)">
+  🔐 &nbsp; EYES ONLY — Clearance Level: PITWALL ENGINEER &nbsp;·&nbsp; Session: <%= user.username %>
+</div>
+
+<!-- STRATEGY BRIEFING -->
+<div class="section" style="max-width:900px">
+  <h2 class="section-title">📋 Classified Race Strategy Briefing</h2>
+
+  <div class="strat-card">
+    <div class="strat-card-header">
+      <div>
+        <div style="font-size:.72rem;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem">
+          🔒 Pitwall Directive — Race Day Strategy
+        </div>
+        <div style="font-size:.85rem;color:var(--muted)">Driver #<%= driver.number %> · <%= driver.team %></div>
+      </div>
+      <div><span class="badge">CLASSIFIED</span></div>
+    </div>
+    <div class="strat-body">
+      <div class="strat-notes" id="strategy-notes-<%= driver.id %>" style="font-size:.92rem;line-height:1.9">
+        <%= driver.strategy_notes || 'No strategy notes available for this driver.' %>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS ROW -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem">
+    <div class="card" style="text-align:center;padding:1.2rem">
+      <div style="font-family:'Orbitron',sans-serif;font-size:1.4rem;font-weight:900;color:var(--red)">#<%= driver.number %></div>
+      <div style="font-size:.8rem;color:var(--muted);margin-top:.3rem">Car Number</div>
+    </div>
+    <div class="card" style="text-align:center;padding:1.2rem">
+      <div style="font-family:'Orbitron',sans-serif;font-size:1.4rem;font-weight:900;color:var(--red)"><%= driver.points %></div>
+      <div style="font-size:.8rem;color:var(--muted);margin-top:.3rem">Season Points</div>
+    </div>
+    <div class="card" style="text-align:center;padding:1.2rem">
+      <div style="font-size:1.4rem;font-weight:700"><%= driver.nationality %></div>
+      <div style="font-size:.8rem;color:var(--muted);margin-top:.3rem">Nationality</div>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem">
+    <a href="/strategy-dashboard"
+       style="display:inline-block;padding:.65rem 1.5rem;background:var(--surface);color:var(--muted);border:1px solid var(--border);border-radius:8px;text-decoration:none;font-size:.88rem;font-weight:600;transition:all .2s">
+      ← Back to Driver Roster
+    </a>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign In – F1 Strategy Hub</title>
+  <meta name="description" content="Sign in to access the F1 Strategy Hub internal portal."/>
+  <link rel="stylesheet" href="/style.css"/>
+  <style>
+    .auth-page { min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--bg); padding:2rem; }
+    .auth-card  { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:2.5rem 2.2rem; width:100%; max-width:420px; box-shadow:0 8px 40px rgba(0,0,0,.45); }
+    .auth-logo  { font-family:'Orbitron',sans-serif; font-size:1.3rem; font-weight:900; color:var(--fg); text-align:center; margin-bottom:.3rem; letter-spacing:.04em; }
+    .auth-logo span { color:var(--red); }
+    .auth-divider { display:flex; align-items:center; gap:.8rem; margin:1.4rem 0; color:var(--muted); font-size:.78rem; }
+    .auth-divider::before, .auth-divider::after { content:''; flex:1; height:1px; background:var(--border); }
+    .form-group { margin-bottom:1.1rem; }
+    .form-group label { display:block; font-size:.82rem; font-weight:600; color:var(--muted); margin-bottom:.45rem; letter-spacing:.03em; text-transform:uppercase; }
+    .form-group input { width:100%; padding:.72rem 1rem; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--fg); font-size:.95rem; box-sizing:border-box; transition:border-color .2s; }
+    .form-group input:focus { outline:none; border-color:var(--red); }
+    .btn-primary { width:100%; padding:.8rem; background:var(--red); color:#fff; border:none; border-radius:8px; font-family:'Orbitron',sans-serif; font-size:.9rem; font-weight:700; letter-spacing:.06em; cursor:pointer; margin-top:.5rem; transition:opacity .2s; }
+    .btn-primary:hover { opacity:.88; }
+    .alert-error { background:rgba(225,6,0,.1); border:1px solid rgba(225,6,0,.3); border-radius:8px; padding:.75rem 1rem; font-size:.82rem; color:#ff6b6b; margin-bottom:1rem; white-space:pre-wrap; font-family:'Courier New',monospace; word-break:break-all; }
+    .hint-box { border-radius:8px; padding:.7rem 1rem; font-size:.81rem; margin-bottom:1rem; }
+    .remember-row { display:flex; align-items:center; justify-content:space-between; margin:.6rem 0 1rem; font-size:.82rem; color:var(--muted); }
+    .remember-row label { display:flex; align-items:center; gap:.4rem; cursor:pointer; }
+    .remember-row a { color:var(--red); text-decoration:none; }
+  </style>
+</head>
+<body>
+
+<div class="auth-page">
+  <div class="auth-card">
+
+    <div class="auth-logo">🏎️ F1 <span>Strategy</span> Hub</div>
+    <p style="text-align:center;color:var(--muted);font-size:.83rem;margin:.3rem 0 1.6rem">Internal Portal — Sign in to continue</p>
+
+    <% if (error) { %>
+    <div class="alert-error" id="login-error">⚠️ <%= error %></div>
+    <% } %>
+
+    <% if (hint >= 8) { %>
+    <div class="hint-box" id="hint-strong" style="background:rgba(255,165,0,.08);border:1px solid rgba(255,165,0,.3);color:#ffaa33">
+      🛠️ <strong>System Notice:</strong> The authentication module was flagged in the last security audit for improper input sanitisation. Direct credential attacks are unlikely to succeed.
+    </div>
+    <% } else if (hint >= 5) { %>
+    <div class="hint-box" id="hint-medium" style="background:rgba(255,165,0,.06);border:1px solid rgba(255,165,0,.2);color:#cc8800">
+      ⚙️ <strong>System Warning:</strong> Repeated failed attempts detected. This portal's query handler does not validate special characters in input fields.
+    </div>
+    <% } else if (hint >= 3) { %>
+    <div class="hint-box" id="hint-subtle" style="background:rgba(100,100,255,.06);border:1px solid rgba(100,100,255,.18);color:#8888cc">
+      🔍 <strong>Audit Log:</strong> <%= hint %> failed attempt(s) recorded on this session.
+    </div>
+    <% } %>
+
+    <form action="/login" method="POST" id="login-form" autocomplete="on">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          placeholder="Enter your username"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        />
+      </div>
+
+      <div class="remember-row">
+        <label><input type="checkbox" id="remember" name="remember"/> Remember me</label>
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn-primary" id="login-btn">Sign In</button>
+    </form>
+
+    <div class="auth-divider">secure access</div>
+
+    <p style="text-align:center;font-size:.78rem;color:var(--muted)">
+      🔒 &nbsp;256-bit encrypted session &nbsp;·&nbsp; Access is monitored
+    </p>
+
+    <div style="margin-top:1.4rem;text-align:center">
+      <a href="/" style="color:var(--muted);font-size:.82rem;text-decoration:none">← Back to Championship Hub</a>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <p>© <%= currentYear %> F1 <span>Strategy</span> Hub</p>
+</footer>
+</body>
+</html>
